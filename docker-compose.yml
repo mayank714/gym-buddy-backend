@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  gym-buddy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gym-buddy-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - VAPI_API_KEY=${VAPI_API_KEY}
+      - VAPI_BASE_URL=https://api.vapi.ai
+      - DATABASE_TYPE=sqlite
+      - DATABASE_NAME=gym-buddy.db
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET:-your_webhook_secret}
+      - WEBHOOK_URL=http://localhost:3000/vapi/webhook
+      - BUSINESS_PHONE_NUMBER=${BUSINESS_PHONE_NUMBER:-+1234567890}
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - gym-buddy-db:/app
+    restart: unless-stopped
+    networks:
+      - gym-buddy-network
+    depends_on:
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: gym-buddy-postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-gymbuddy}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secure_password}
+      - POSTGRES_DB=${POSTGRES_DB:-gym_buddy}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - gym-buddy-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gymbuddy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  gym-buddy-db:
+  postgres-data:
+
+networks:
+  gym-buddy-network:
+    driver: bridge
