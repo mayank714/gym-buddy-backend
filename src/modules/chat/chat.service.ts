@@ -32,7 +32,9 @@ export class ChatService {
     });
   }
 
-  async getConversationById(conversationId: string): Promise<Conversation> {
+  async getConversationById(
+    conversationId: string,
+  ): Promise<Conversation | null> {
     return this.conversationRepository.findOne({
       where: { id: conversationId },
     });
@@ -44,6 +46,10 @@ export class ChatService {
     message: string,
   ): Promise<Conversation> {
     const conversation = await this.getConversationById(conversationId);
+    if (!conversation) {
+      throw new Error(`Conversation ${conversationId} not found`);
+    }
+
     const messages = JSON.parse(conversation.messages || '[]');
 
     messages.push({
@@ -58,6 +64,10 @@ export class ChatService {
 
   async endConversation(conversationId: string): Promise<Conversation> {
     const conversation = await this.getConversationById(conversationId);
+    if (!conversation) {
+      throw new Error(`Conversation ${conversationId} not found`);
+    }
+
     conversation.status = 'ended';
     conversation.endedAt = new Date();
 
@@ -78,6 +88,10 @@ export class ChatService {
     exercises?: any[],
   ): Promise<Conversation> {
     const conversation = await this.getConversationById(conversationId);
+    if (!conversation) {
+      throw new Error(`Conversation ${conversationId} not found`);
+    }
+
     conversation.transcript = transcript;
 
     if (exercises) {

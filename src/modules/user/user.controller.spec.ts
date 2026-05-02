@@ -116,7 +116,10 @@ describe('UserController', () => {
 
       const result = await controller.updateUser('1', updateUserDto);
 
-      expect(mockUserService.updateUser).toHaveBeenCalledWith('1', updateUserDto);
+      expect(mockUserService.updateUser).toHaveBeenCalledWith(
+        '1',
+        updateUserDto,
+      );
       expect(result).toEqual(mockUser);
     });
 
@@ -128,7 +131,10 @@ describe('UserController', () => {
 
       await controller.updateUser('1', updateUserDto);
 
-      expect(mockUserService.updateUser).toHaveBeenCalledWith('1', updateUserDto);
+      expect(mockUserService.updateUser).toHaveBeenCalledWith(
+        '1',
+        updateUserDto,
+      );
     });
   });
 

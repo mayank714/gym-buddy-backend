@@ -1,39 +1,49 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { User } from './user.entity';
 
 @Entity('workouts')
 export class Workout {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @ManyToOne(() => User)
   @JoinColumn({ name: 'userId' })
-  user: User;
+  user?: User;
 
   @Column()
-  userId: string;
+  userId!: string;
 
   @Column()
-  date: Date;
+  date!: Date;
 
   @Column()
-  name: string; // e.g., "Chest and Triceps"
+  name!: string;
 
   @Column({ type: 'text' })
-  exercises: string; // JSON array of exercises
+  exercises!: string;
 
   @Column({ nullable: true })
-  duration: number; // in minutes
+  duration?: number;
 
   @Column({ nullable: true })
-  difficulty: string; // easy, medium, hard
+  difficulty?: string;
 
   @Column({ default: 'planned' })
-  status: string; // planned, in-progress, completed
+  status!: string;
 
   @Column({ nullable: true })
-  notes: string;
+  notes?: string;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
+
+  @Column({ type: 'datetime', nullable: true })
+  updatedAt?: Date;
 }

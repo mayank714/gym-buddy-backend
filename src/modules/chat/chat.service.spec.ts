@@ -142,7 +142,9 @@ describe('ChatService', () => {
         ...mockConversation,
         messages: JSON.stringify([]),
       };
-      mockConversationRepository.findOne.mockResolvedValueOnce(mockConvWithMessages);
+      mockConversationRepository.findOne.mockResolvedValueOnce(
+        mockConvWithMessages,
+      );
 
       const result = await service.addMessage('1', 'user', 'Hello');
 
@@ -159,12 +161,18 @@ describe('ChatService', () => {
     });
 
     it('should preserve existing messages', async () => {
-      const existingMessage = { sender: 'bot', message: 'Hi', timestamp: new Date() };
+      const existingMessage = {
+        sender: 'bot',
+        message: 'Hi',
+        timestamp: new Date(),
+      };
       const mockConvWithMessages = {
         ...mockConversation,
         messages: JSON.stringify([existingMessage]),
       };
-      mockConversationRepository.findOne.mockResolvedValueOnce(mockConvWithMessages);
+      mockConversationRepository.findOne.mockResolvedValueOnce(
+        mockConvWithMessages,
+      );
 
       await service.addMessage('1', 'user', 'Hello');
 
@@ -192,7 +200,9 @@ describe('ChatService', () => {
         ...mockConversation,
         startedAt: startTime,
       };
-      mockConversationRepository.findOne.mockResolvedValueOnce(mockConvWithStartTime);
+      mockConversationRepository.findOne.mockResolvedValueOnce(
+        mockConvWithStartTime,
+      );
 
       await service.endConversation('1');
 

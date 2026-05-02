@@ -37,14 +37,14 @@ export class WorkoutService {
     });
   }
 
-  async getWorkoutById(id: string): Promise<Workout> {
+  async getWorkoutById(id: string): Promise<Workout | null> {
     return this.workoutRepository.findOne({ where: { id } });
   }
 
   async updateWorkoutStatus(
     id: string,
     status: 'planned' | 'in-progress' | 'completed',
-  ): Promise<Workout> {
+  ): Promise<Workout | null> {
     await this.workoutRepository.update(id, { status });
     return this.getWorkoutById(id);
   }

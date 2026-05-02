@@ -36,7 +36,8 @@ export class VapiService {
               provider: 'google',
               voiceId: 'en-US-Neural2-C',
             },
-            firstMessage: 'Hey! 🏋️ I\'m your Gym Buddy! Ready to crush some workouts today?',
+            firstMessage:
+              "Hey! 🏋️ I'm your Gym Buddy! Ready to crush some workouts today?",
             endCallMessage: 'Great session! Keep up the momentum! 💪',
             variableValues: {
               userEmail,
@@ -51,9 +52,11 @@ export class VapiService {
         .toPromise();
 
       this.logger.log(`Assistant created for ${userEmail}`);
-      return response.data;
+      return response?.data;
     } catch (error) {
-      this.logger.error(`Failed to create assistant: ${error.message}`);
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      this.logger.error(`Failed to create assistant: ${errorMessage}`);
       throw error;
     }
   }
@@ -80,9 +83,11 @@ export class VapiService {
         .toPromise();
 
       this.logger.log(`Phone call initiated to ${phoneNumber}`);
-      return response.data;
+      return response?.data;
     } catch (error) {
-      this.logger.error(`Failed to initiate phone call: ${error.message}`);
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      this.logger.error(`Failed to initiate phone call: ${errorMessage}`);
       throw error;
     }
   }
@@ -107,9 +112,11 @@ export class VapiService {
         )
         .toPromise();
 
-      return response.data;
+      return response?.data;
     } catch (error) {
-      this.logger.error(`Failed to send chat message: ${error.message}`);
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      this.logger.error(`Failed to send chat message: ${errorMessage}`);
       throw error;
     }
   }

@@ -161,7 +161,10 @@ describe('UserService', () => {
 
       const result = await service.updateUser('1', updateUserDto);
 
-      expect(mockUserRepository.update).toHaveBeenCalledWith('1', updateUserDto);
+      expect(mockUserRepository.update).toHaveBeenCalledWith(
+        '1',
+        updateUserDto,
+      );
       expect(mockUserRepository.findOne).toHaveBeenCalledWith({
         where: { id: '1' },
       });
@@ -175,7 +178,10 @@ describe('UserService', () => {
 
       await service.updateUser('1', updateUserDto);
 
-      expect(mockUserRepository.update).toHaveBeenCalledWith('1', updateUserDto);
+      expect(mockUserRepository.update).toHaveBeenCalledWith(
+        '1',
+        updateUserDto,
+      );
     });
   });
 

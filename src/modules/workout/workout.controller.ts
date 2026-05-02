@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Put, Delete, Body, Param } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Body,
+  Param,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { WorkoutService } from './workout.service';
 
@@ -16,7 +24,12 @@ export class WorkoutController {
     @Body('exercises') exercises: any[],
     @Body('difficulty') difficulty: string = 'medium',
   ) {
-    return this.workoutService.createWorkout(userId, name, exercises, difficulty);
+    return this.workoutService.createWorkout(
+      userId,
+      name,
+      exercises,
+      difficulty,
+    );
   }
 
   @Get('user/:userId')

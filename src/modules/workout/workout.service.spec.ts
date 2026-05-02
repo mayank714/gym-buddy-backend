@@ -80,7 +80,7 @@ describe('WorkoutService', () => {
     });
 
     it('should use default difficulty as medium', async () => {
-      const exercises = [{ name: 'Pushups' }];
+      const exercises: any[] = [{ name: 'Pushups' }];
 
       await service.createWorkout('user-1', 'Test Workout', exercises);
 
@@ -89,7 +89,7 @@ describe('WorkoutService', () => {
     });
 
     it('should set status as planned', async () => {
-      const exercises = [];
+      const exercises: any[] = [];
 
       await service.createWorkout('user-1', 'Workout', exercises);
 
@@ -205,9 +205,9 @@ describe('WorkoutService', () => {
     });
 
     it('should return null if no todays workout', async () => {
-      mockWorkoutRepository.createQueryBuilder().getMany.mockResolvedValueOnce(
-        [],
-      );
+      mockWorkoutRepository
+        .createQueryBuilder()
+        .getMany.mockResolvedValueOnce([]);
 
       const result = await service.getTodaysWorkout('user-1');
 

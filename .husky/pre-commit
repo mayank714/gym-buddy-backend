@@ -1,0 +1,50 @@
+#!/bin/sh
+# Pre-commit hook for Gym Buddy project
+# Runs linting, formatting, and tests before committing
+
+set -e
+
+echo "🔍 Running pre-commit checks..."
+echo ""
+
+# 1. Check formatting
+echo "📝 Checking code formatting..."
+npm run format -- --check || (echo "❌ Format check failed. Run: npm run format" && exit 1)
+echo "✅ Formatting check passed"
+echo ""
+
+# 2. Run linting
+echo "🎯 Running ESLint..."
+npm run lint || (echo "❌ Linting failed. Run: npm run lint:fix" && exit 1)
+echo "✅ Linting passed"
+echo ""
+
+# 3. Run tests with coverage
+echo "🧪 Running tests with coverage..."
+npm run test:cov -- --passWithNoTests || (echo "❌ Tests failed or coverage below threshold" && exit 1)
+echo "✅ Tests passed"
+echo ""
+
+# 4. Build project
+echo "🏗️  Building project..."
+npm run build || (echo "❌ Build failed" && exit 1)
+echo "✅ Build successful"
+echo ""
+
+# 5. Check for console.logs (except in logging services)
+echo "🔎 Checking for debug console logs..."
+if grep -r "console\\.log" src --include="*.ts" | grep -v "logger\|Logger\|console"; then
+  echo "❌ Found console.log statements. Please use Logger instead."
+  exit 1
+fi
+echo "✅ No debug console logs found"
+echo ""
+
+# 6. Verify no uncommitted changes in coverage directory
+echo "🔐 Verifying clean coverage state..."
+if git diff --cached coverage 2>/dev/null | grep -q "^"; then
+  echo "⚠️  Coverage files detected in staging area (usually shouldn't be committed)"
+fi
+
+echo ""
+echo "✨ All pre-commit checks passed! Ready to commit."

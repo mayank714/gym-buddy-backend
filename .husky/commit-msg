@@ -1,0 +1,22 @@
+#!/bin/sh
+# Commit message validation hook
+# Enforces conventional commits format
+
+npx --no commitlint --edit "$1" || {
+  echo ""
+  echo "❌ Commit message validation failed!"
+  echo ""
+  echo "📋 Commit message format guide:"
+  echo "  type(scope): subject"
+  echo ""
+  echo "📚 Valid types: feat, fix, docs, style, refactor, perf, test, chore, ci, build"
+  echo ""
+  echo "✅ Examples:"
+  echo "  feat(user): add user authentication"
+  echo "  fix(chat): resolve message parsing error"
+  echo "  docs(readme): update setup instructions"
+  echo "  test(workout): add test cases for workout service"
+  echo "  chore(deps): update dependencies"
+  echo ""
+  exit 1
+}

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Prepare commit message hook
+# Provides helpful commit message template
+
+# This hook is optional - it can help format commit messages
+# Run git commit and it will suggest the format
+
+echo "💡 Git Commit Message Format Guide:"
+echo ""
+echo "Format: type(scope): subject"
+echo ""
+echo "Types:"
+echo "  ✨ feat     - A new feature"
+echo "  🐛 fix      - A bug fix"
+echo "  📚 docs     - Documentation changes"
+echo "  🎨 style    - Code style changes (formatting, semicolons, etc.)"
+echo "  ♻️  refactor - Code refactoring without feature/bug fix"
+echo "  ⚡ perf     - Performance improvements"
+echo "  🧪 test     - Adding or updating tests"
+echo "  🔧 chore    - Build process, dependencies, tooling"
+echo "  🚀 ci       - CI/CD configuration changes"
+echo "  🏗️  build    - Build system changes"
+echo ""
+echo "Scopes: user, chat, workout, vapi, health, auth, etc."
+echo ""
+echo "Example: feat(user): add password reset functionality"
+echo ""

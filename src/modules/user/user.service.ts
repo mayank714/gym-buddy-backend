@@ -23,7 +23,9 @@ export class UserService {
       const assistant = await this.vapiService.createAssistant(user.email);
       user.vapiAssistantId = assistant.id;
     } catch (error) {
-      this.logger.error(`Failed to create VAPI assistant: ${error.message}`);
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      this.logger.error(`Failed to create VAPI assistant: ${errorMessage}`);
     }
 
     return this.userRepository.save(user);
@@ -33,11 +35,14 @@ export class UserService {
     return this.userRepository.find();
   }
 
-  async getUserById(id: string): Promise<User> {
+  async getUserById(id: string): Promise<User | null> {
     return this.userRepository.findOne({ where: { id } });
   }
 
-  async updateUser(id: string, updateUserDto: UpdateUserDto): Promise<User> {
+  async updateUser(
+    id: string,
+    updateUserDto: UpdateUserDto,
+  ): Promise<User | null> {
     await this.userRepository.update(id, updateUserDto);
     return this.getUserById(id);
   }
@@ -46,7 +51,7 @@ export class UserService {
     await this.userRepository.delete(id);
   }
 
-  async getUserByEmail(email: string): Promise<User> {
+  async getUserByEmail(email: string): Promise<User | null> {
     return this.userRepository.findOne({ where: { email } });
   }
 }

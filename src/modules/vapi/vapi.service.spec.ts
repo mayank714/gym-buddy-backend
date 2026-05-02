@@ -92,9 +92,9 @@ describe('VapiService', () => {
         toPromise: jest.fn().mockRejectedValueOnce(error),
       });
 
-      await expect(
-        service.createAssistant('john@example.com'),
-      ).rejects.toThrow('API Error');
+      await expect(service.createAssistant('john@example.com')).rejects.toThrow(
+        'API Error',
+      );
     });
   });
 

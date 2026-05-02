@@ -1,40 +1,46 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column()
-  name: string;
+  name!: string;
 
   @Column({ unique: true })
-  email: string;
+  email!: string;
 
   @Column({ nullable: true })
-  phone: string;
+  phone?: string;
 
   @Column({ nullable: true })
-  age: number;
+  age?: number;
 
   @Column({ nullable: true })
-  fitnessLevel: string; // beginner, intermediate, advanced
+  fitness_level?: string;
 
   @Column({ nullable: true })
-  goals: string; // weight loss, muscle gain, endurance, flexibility
+  goals?: string;
 
   @Column({ nullable: true })
-  injuries: string;
+  injuries?: string;
 
   @Column({ nullable: true })
-  vapiPhoneNumber: string;
+  vapiPhoneNumber?: string;
 
   @Column({ nullable: true })
-  vapiAssistantId: string;
+  vapiAssistantId?: string;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt!: Date;
 }

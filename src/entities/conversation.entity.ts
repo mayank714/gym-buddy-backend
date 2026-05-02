@@ -1,39 +1,52 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { User } from './user.entity';
 
 @Entity('conversations')
 export class Conversation {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @ManyToOne(() => User)
   @JoinColumn({ name: 'userId' })
-  user: User;
+  user?: User;
 
   @Column()
-  userId: string;
+  userId!: string;
 
   @Column({ type: 'text' })
-  messages: string; // JSON stringified messages
+  messages!: string;
 
   @Column({ nullable: true })
-  sessionId: string; // VAPI session ID
+  sessionId?: string;
 
   @Column({ default: 'active' })
-  status: string; // active, ended
+  status!: string;
 
   @Column({ nullable: true })
-  duration: number; // in seconds
+  duration?: number;
 
   @CreateDateColumn()
-  startedAt: Date;
+  startedAt!: Date;
 
   @Column({ nullable: true })
-  endedAt: Date;
+  endedAt?: Date;
 
   @Column({ nullable: true })
-  transcript: string;
+  transcript?: string;
 
   @Column({ nullable: true })
-  exerciseRecommendations: string; // JSON
+  exerciseRecommendations?: string;
+
+  @CreateDateColumn()
+  createdAt!: Date;
+
+  @Column({ type: 'datetime', nullable: true })
+  updatedAt?: Date;
 }
