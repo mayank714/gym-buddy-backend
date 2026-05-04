@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
+import axios from 'axios';
 
 @Injectable()
 export class VapiService {
@@ -15,11 +16,8 @@ export class VapiService {
     this.apiKey = this.configService.get<string>('VAPI_API_KEY') || '';
   }
 
-  /**
-   * Create a new voice assistant for a user
-   * This assistant will handle workout recommendations, motivation, and guidance
-   */
   async createAssistant(userEmail: string) {
+    this.logger.log(`[CREATE_ASSISTANT] Creating assistant for: ${userEmail}`);
     try {
       const response = await this.httpService
         .post(
@@ -28,43 +26,59 @@ export class VapiService {
             name: `Gym Buddy for ${userEmail}`,
             model: {
               provider: 'openai',
-              model: 'gpt-4',
-              temperature: 0.7,
-              systemPrompt: this.getSystemPrompt(),
+              model: 'gpt-4.1',
+              messages: [
+                {
+                  role: 'system',
+                  content: this.getSystemPrompt(),
+                },
+              ],
             },
             voice: {
-              provider: 'google',
-              voiceId: 'en-US-Neural2-C',
+              provider: 'vapi',
+              voiceId: 'Elliot',
             },
+            transcriber: {
+              provider: 'deepgram',
+              model: 'flux-general-en',
+              language: 'en',
+            },
+            backgroundDenoisingEnabled: true,
             firstMessage:
-              "Hey! 🏋️ I'm your Gym Buddy! Ready to crush some workouts today?",
-            endCallMessage: 'Great session! Keep up the momentum! 💪',
-            variableValues: {
-              userEmail,
+              "Hey! I'm your Gym Buddy! Ready to crush some workouts today?",
+            voicemailMessage: "Please call back when you're available.",
+            endCallMessage: 'Great session! Keep up the momentum!',
+            analysisPlan: {
+              summaryPlan: { enabled: false },
+              successEvaluationPlan: { enabled: false },
             },
           },
           {
             headers: {
               Authorization: `Bearer ${this.apiKey}`,
+              'Content-Type': 'application/json',
             },
           },
         )
         .toPromise();
 
-      this.logger.log(`Assistant created for ${userEmail}`);
+      this.logger.log(`[CREATE_ASSISTANT] Assistant created: ${response?.data.id}`);
       return response?.data;
     } catch (error) {
+      if (axios.isAxiosError(error)) {
+        this.logger.error(
+          `[CREATE_ASSISTANT] VAPI error details: ${JSON.stringify(error.response?.data)}`,
+        );
+      }
       const errorMessage =
         error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`Failed to create assistant: ${errorMessage}`);
+      this.logger.error(`[CREATE_ASSISTANT] Failed: ${errorMessage}`);
       throw error;
     }
   }
 
-  /**
-   * Start a phone call with the user
-   */
   async startPhoneCall(assistantId: string, phoneNumber: string) {
+    this.logger.log(`[START_PHONE_CALL] Initiating call to: ${phoneNumber}, assistantId: ${assistantId}`);
     try {
       const response = await this.httpService
         .post(
@@ -82,20 +96,18 @@ export class VapiService {
         )
         .toPromise();
 
-      this.logger.log(`Phone call initiated to ${phoneNumber}`);
+      this.logger.log(`[START_PHONE_CALL] Phone call initiated: ${response?.data.callId}`);
       return response?.data;
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`Failed to initiate phone call: ${errorMessage}`);
+      this.logger.error(`[START_PHONE_CALL] Failed: ${errorMessage}`);
       throw error;
     }
   }
 
-  /**
-   * Send a message via chat
-   */
   async sendChatMessage(assistantId: string, message: string) {
+    this.logger.log(`[SEND_CHAT_MESSAGE] Sending message to assistant: ${assistantId}`);
     try {
       const response = await this.httpService
         .post(
@@ -112,11 +124,12 @@ export class VapiService {
         )
         .toPromise();
 
+      this.logger.log(`[SEND_CHAT_MESSAGE] Message sent successfully`);
       return response?.data;
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`Failed to send chat message: ${errorMessage}`);
+      this.logger.error(`[SEND_CHAT_MESSAGE] Failed: ${errorMessage}`);
       throw error;
     }
   }
