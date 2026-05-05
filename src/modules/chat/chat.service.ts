@@ -121,7 +121,9 @@ export class ChatService {
 
       const aiText = this.extractText(vapiResponse);
       if (!aiText) {
-        this.logger.warn(`[ADD_MESSAGE] Empty VAPI response for conversation: ${conversation.id}`);
+        this.logger.warn(
+          `[ADD_MESSAGE] Empty VAPI response for conversation: ${conversation.id}`,
+        );
         return;
       }
 

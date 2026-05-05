@@ -64,7 +64,10 @@ export class VapiController {
   @Post('call/start/:userId')
   @ApiOperation({ summary: 'Start a voice call with the user' })
   @ApiResponse({ status: 200, description: 'Call initiated' })
-  @ApiResponse({ status: 400, description: 'User has no assistant or phone number' })
+  @ApiResponse({
+    status: 400,
+    description: 'User has no assistant or phone number',
+  })
   @ApiResponse({ status: 404, description: 'User not found' })
   async startCall(@Param('userId') userId: string) {
     this.logger.log(`[START_CALL] Initiating call for user: ${userId}`);
@@ -110,7 +113,10 @@ export class VapiController {
     },
   })
   @ApiResponse({ status: 200, description: 'Message sent' })
-  @ApiResponse({ status: 400, description: 'User has no assistant or missing message' })
+  @ApiResponse({
+    status: 400,
+    description: 'User has no assistant or missing message',
+  })
   @ApiResponse({ status: 404, description: 'User not found' })
   async sendMessage(
     @Param('userId') userId: string,

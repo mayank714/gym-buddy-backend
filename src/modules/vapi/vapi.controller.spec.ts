@@ -116,7 +116,10 @@ describe('VapiController', () => {
 
   describe('sendMessage', () => {
     it('should send a chat message for a valid user', async () => {
-      const result = await controller.sendMessage('user-1', 'Give me a workout');
+      const result = await controller.sendMessage(
+        'user-1',
+        'Give me a workout',
+      );
       expect(mockUserRepository.findOne).toHaveBeenCalledWith({
         where: { id: 'user-1' },
       });
