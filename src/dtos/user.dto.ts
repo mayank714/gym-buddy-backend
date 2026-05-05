@@ -42,6 +42,11 @@ export class UpdateUserDto {
   @IsString()
   name?: string;
 
+  @ApiProperty({ example: '+919876543210', required: false })
+  @IsOptional()
+  @IsString()
+  phone?: string;
+
   @ApiProperty({ example: 28, required: false })
   @IsOptional()
   @IsNumber()

@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Conversation } from '../../entities/conversation.entity';
+import { User } from '../../entities/user.entity';
 import { VapiService } from '../vapi/vapi.service';
 
 @Injectable()
@@ -11,6 +12,8 @@ export class ChatService {
   constructor(
     @InjectRepository(Conversation)
     private conversationRepository: Repository<Conversation>,
+    @InjectRepository(User)
+    private userRepository: Repository<User>,
     private vapiService: VapiService,
   ) {}
 
@@ -82,19 +85,86 @@ export class ChatService {
     }
 
     const messages = JSON.parse(conversation.messages || '[]');
+    messages.push({ sender, message, timestamp: new Date() });
+    conversation.messages = JSON.stringify(messages);
+    await this.conversationRepository.save(conversation);
+    this.logger.log(`[ADD_MESSAGE] User message saved to: ${conversationId}`);
 
-    messages.push({
-      sender,
-      message,
-      timestamp: new Date(),
+    if (sender === 'user') {
+      await this.fetchAndSaveAiReply(conversation, messages, message);
+    }
+
+    return (await this.getConversationById(conversationId))!;
+  }
+
+  private async fetchAndSaveAiReply(
+    conversation: Conversation,
+    messages: any[],
+    userMessage: string,
+  ): Promise<void> {
+    const user = await this.userRepository.findOne({
+      where: { id: conversation.userId },
     });
 
-    conversation.messages = JSON.stringify(messages);
-    const saved = await this.conversationRepository.save(conversation);
-    this.logger.log(
-      `[ADD_MESSAGE] Message added successfully to: ${conversationId}`,
-    );
-    return saved;
+    if (!user?.vapiAssistantId) {
+      this.logger.warn(
+        `[ADD_MESSAGE] No VAPI assistant for user: ${conversation.userId}`,
+      );
+      return;
+    }
+
+    try {
+      const vapiResponse = await this.vapiService.sendChatMessage(
+        user.vapiAssistantId,
+        userMessage,
+      );
+
+      const aiText = this.extractText(vapiResponse);
+      if (!aiText) {
+        this.logger.warn(`[ADD_MESSAGE] Empty VAPI response for conversation: ${conversation.id}`);
+        return;
+      }
+
+      messages.push({
+        sender: 'assistant',
+        message: aiText,
+        timestamp: new Date(),
+      });
+      conversation.messages = JSON.stringify(messages);
+      await this.conversationRepository.save(conversation);
+      this.logger.log(
+        `[ADD_MESSAGE] AI reply saved to conversation: ${conversation.id}`,
+      );
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      this.logger.error(
+        `[ADD_MESSAGE] Failed to get VAPI response: ${errorMessage}`,
+      );
+    }
+  }
+
+  private extractText(response: any): string | null {
+    if (!response) return null;
+    if (typeof response === 'string') return response;
+
+    // VAPI /chat returns output as [{role, content}] — extract the assistant text
+    if (Array.isArray(response.output)) {
+      const assistantMsg = [...response.output]
+        .reverse()
+        .find((m: any) => m.role === 'assistant');
+      if (assistantMsg) {
+        return typeof assistantMsg.content === 'string'
+          ? assistantMsg.content
+          : JSON.stringify(assistantMsg.content);
+      }
+      return null;
+    }
+
+    if (typeof response.output === 'string') return response.output;
+    if (typeof response.message === 'string') return response.message;
+    if (typeof response.content === 'string') return response.content;
+    return null;
   }
 
   async endConversation(conversationId: string): Promise<Conversation> {

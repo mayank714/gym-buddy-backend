@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
+import { firstValueFrom } from 'rxjs';
 import axios from 'axios';
 
 @Injectable()
@@ -19,8 +20,8 @@ export class VapiService {
   async createAssistant(userEmail: string) {
     this.logger.log(`[CREATE_ASSISTANT] Creating assistant for: ${userEmail}`);
     try {
-      const response = await this.httpService
-        .post(
+      const response = await firstValueFrom(
+        this.httpService.post(
           `${this.apiBaseUrl}/assistant`,
           {
             name: `Gym Buddy for ${userEmail}`,
@@ -40,7 +41,7 @@ export class VapiService {
             },
             transcriber: {
               provider: 'deepgram',
-              model: 'flux-general-en',
+              model: 'nova-2',
               language: 'en',
             },
             backgroundDenoisingEnabled: true,
@@ -59,13 +60,13 @@ export class VapiService {
               'Content-Type': 'application/json',
             },
           },
-        )
-        .toPromise();
+        ),
+      );
 
       this.logger.log(
-        `[CREATE_ASSISTANT] Assistant created: ${response?.data.id}`,
+        `[CREATE_ASSISTANT] Assistant created: ${response.data.id}`,
       );
-      return response?.data;
+      return response.data;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         this.logger.error(
@@ -79,31 +80,35 @@ export class VapiService {
     }
   }
 
-  async startPhoneCall(assistantId: string, phoneNumber: string) {
+  async startPhoneCall(assistantId: string, customerPhone: string) {
+    const phoneNumberId =
+      this.configService.get<string>('VAPI_PHONE_NUMBER_ID') || '';
     this.logger.log(
-      `[START_PHONE_CALL] Initiating call to: ${phoneNumber}, assistantId: ${assistantId}`,
+      `[START_PHONE_CALL] Initiating call to: ${customerPhone}, assistantId: ${assistantId}`,
     );
     try {
-      const response = await this.httpService
-        .post(
+      const response = await firstValueFrom(
+        this.httpService.post(
           `${this.apiBaseUrl}/call/phone`,
           {
             assistantId,
-            phoneNumber,
-            customerNumber: '+1234567890', // Your business number
+            phoneNumberId,
+            customer: {
+              number: customerPhone,
+            },
           },
           {
             headers: {
               Authorization: `Bearer ${this.apiKey}`,
             },
           },
-        )
-        .toPromise();
+        ),
+      );
 
       this.logger.log(
-        `[START_PHONE_CALL] Phone call initiated: ${response?.data.callId}`,
+        `[START_PHONE_CALL] Phone call initiated: ${response.data.id}`,
       );
-      return response?.data;
+      return response.data;
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : 'Unknown error';
@@ -112,28 +117,28 @@ export class VapiService {
     }
   }
 
-  async sendChatMessage(assistantId: string, message: string) {
+  async sendChatMessage(assistantId: string, input: string) {
     this.logger.log(
       `[SEND_CHAT_MESSAGE] Sending message to assistant: ${assistantId}`,
     );
     try {
-      const response = await this.httpService
-        .post(
-          `${this.apiBaseUrl}/chat/send`,
+      const response = await firstValueFrom(
+        this.httpService.post(
+          `${this.apiBaseUrl}/chat`,
           {
             assistantId,
-            message,
+            input,
           },
           {
             headers: {
               Authorization: `Bearer ${this.apiKey}`,
             },
           },
-        )
-        .toPromise();
+        ),
+      );
 
       this.logger.log(`[SEND_CHAT_MESSAGE] Message sent successfully`);
-      return response?.data;
+      return response.data;
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : 'Unknown error';
@@ -142,13 +147,9 @@ export class VapiService {
     }
   }
 
-  /**
-   * Handle webhook callbacks from VAPI
-   */
   async handleWebhook(payload: any) {
     this.logger.debug(`Received VAPI webhook: ${JSON.stringify(payload)}`);
 
-    // Process different event types
     switch (payload.type) {
       case 'call-started':
         return this.handleCallStarted(payload);
@@ -165,22 +166,18 @@ export class VapiService {
 
   private handleCallStarted(payload: any) {
     this.logger.log(`Call started: ${payload.callId}`);
-    // Update conversation status in DB
   }
 
   private handleCallEnded(payload: any) {
     this.logger.log(`Call ended: ${payload.callId}`);
-    // Save transcript and recommendations
   }
 
   private handleTranscriptUpdated(payload: any) {
     this.logger.log(`Transcript updated: ${payload.callId}`);
-    // Update conversation with new transcript
   }
 
   private handleMessageReceived(payload: any) {
     this.logger.log(`Message received: ${payload.message}`);
-    // Process and respond to chat messages
   }
 
   private getSystemPrompt(): string {

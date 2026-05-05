@@ -1,20 +1,44 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { HttpException } from '@nestjs/common';
+import { getRepositoryToken } from '@nestjs/typeorm';
 import { VapiController } from './vapi.controller';
 import { VapiService } from './vapi.service';
+import { User } from '../../entities/user.entity';
 
 describe('VapiController', () => {
   let controller: VapiController;
   let mockVapiService: any;
+  let mockUserRepository: any;
+
+  const mockUser: Partial<User> = {
+    id: 'user-1',
+    email: 'test@example.com',
+    name: 'Test User',
+    phone: '+1234567890',
+    vapiAssistantId: 'assistant-123',
+  };
 
   beforeEach(async () => {
     mockVapiService = {
       handleWebhook: jest.fn().mockResolvedValue({ ok: true }),
+      startPhoneCall: jest
+        .fn()
+        .mockResolvedValue({ id: 'call-123', status: 'initiated' }),
+      sendChatMessage: jest
+        .fn()
+        .mockResolvedValue({ output: 'Great workout plan!' }),
+    };
+
+    mockUserRepository = {
+      findOne: jest.fn().mockResolvedValue(mockUser),
     };
 
     const module: TestingModule = await Test.createTestingModule({
       controllers: [VapiController],
-      providers: [{ provide: VapiService, useValue: mockVapiService }],
+      providers: [
+        { provide: VapiService, useValue: mockVapiService },
+        { provide: getRepositoryToken(User), useValue: mockUserRepository },
+      ],
     }).compile();
 
     controller = module.get<VapiController>(VapiController);
@@ -50,16 +74,74 @@ describe('VapiController', () => {
   });
 
   describe('startCall', () => {
-    it('should return call initiated message', async () => {
+    it('should initiate a call for a valid user', async () => {
       const result = await controller.startCall('user-1');
-      expect(result).toEqual({ message: 'Call initiated', userId: 'user-1' });
+      expect(mockUserRepository.findOne).toHaveBeenCalledWith({
+        where: { id: 'user-1' },
+      });
+      expect(mockVapiService.startPhoneCall).toHaveBeenCalledWith(
+        'assistant-123',
+        '+1234567890',
+      );
+      expect(result).toEqual({ id: 'call-123', status: 'initiated' });
+    });
+
+    it('should throw 404 if user not found', async () => {
+      mockUserRepository.findOne.mockResolvedValueOnce(null);
+      await expect(controller.startCall('bad-id')).rejects.toThrow(
+        HttpException,
+      );
+    });
+
+    it('should throw 400 if user has no VAPI assistant', async () => {
+      mockUserRepository.findOne.mockResolvedValueOnce({
+        ...mockUser,
+        vapiAssistantId: null,
+      });
+      await expect(controller.startCall('user-1')).rejects.toThrow(
+        HttpException,
+      );
+    });
+
+    it('should throw 400 if user has no phone number', async () => {
+      mockUserRepository.findOne.mockResolvedValueOnce({
+        ...mockUser,
+        phone: null,
+      });
+      await expect(controller.startCall('user-1')).rejects.toThrow(
+        HttpException,
+      );
     });
   });
 
   describe('sendMessage', () => {
-    it('should return message sent', async () => {
-      const result = await controller.sendMessage('user-1', 'hi');
-      expect(result).toEqual({ message: 'Message sent', userId: 'user-1' });
+    it('should send a chat message for a valid user', async () => {
+      const result = await controller.sendMessage('user-1', 'Give me a workout');
+      expect(mockUserRepository.findOne).toHaveBeenCalledWith({
+        where: { id: 'user-1' },
+      });
+      expect(mockVapiService.sendChatMessage).toHaveBeenCalledWith(
+        'assistant-123',
+        'Give me a workout',
+      );
+      expect(result).toEqual({ output: 'Great workout plan!' });
+    });
+
+    it('should throw 404 if user not found', async () => {
+      mockUserRepository.findOne.mockResolvedValueOnce(null);
+      await expect(controller.sendMessage('bad-id', 'hi')).rejects.toThrow(
+        HttpException,
+      );
+    });
+
+    it('should throw 400 if user has no VAPI assistant', async () => {
+      mockUserRepository.findOne.mockResolvedValueOnce({
+        ...mockUser,
+        vapiAssistantId: null,
+      });
+      await expect(controller.sendMessage('user-1', 'hi')).rejects.toThrow(
+        HttpException,
+      );
     });
   });
 });
