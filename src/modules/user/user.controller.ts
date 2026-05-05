@@ -33,7 +33,8 @@ export class UserController {
       this.logger.log(`User created successfully: ${user.id}`);
       return user;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`Failed to create user: ${errorMessage}`);
       throw error;
     }
@@ -89,7 +90,8 @@ export class UserController {
       this.logger.log(`User updated successfully: ${user.id}`);
       return user;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`Failed to update user: ${errorMessage}`);
       throw error;
     }
@@ -106,7 +108,8 @@ export class UserController {
       this.logger.log(`User deleted successfully: ${id}`);
       return { message: 'User deleted successfully', id };
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`Failed to delete user: ${errorMessage}`);
       throw error;
     }

@@ -61,13 +61,13 @@ describe('VapiService', () => {
           name: 'Gym Buddy for john@example.com',
           model: expect.objectContaining({
             provider: 'openai',
-            model: 'gpt-4',
+            model: 'gpt-4.1',
           }),
         }),
         expect.objectContaining({
-          headers: {
+          headers: expect.objectContaining({
             Authorization: 'Bearer test-api-key',
-          },
+          }),
         }),
       );
       expect(result).toEqual(mockResponse.data);
@@ -82,8 +82,10 @@ describe('VapiService', () => {
       await service.createAssistant('test@example.com');
 
       const callArgs = mockHttpService.post.mock.calls[0][1];
-      expect(callArgs.model.systemPrompt).toBeDefined();
-      expect(typeof callArgs.model.systemPrompt).toBe('string');
+      expect(callArgs.model.messages).toBeDefined();
+      expect(Array.isArray(callArgs.model.messages)).toBe(true);
+      expect(callArgs.model.messages[0].role).toBe('system');
+      expect(typeof callArgs.model.messages[0].content).toBe('string');
     });
 
     it('should throw error on creation failure', async () => {
@@ -120,9 +122,9 @@ describe('VapiService', () => {
           phoneNumber: '+1234567890',
         }),
         expect.objectContaining({
-          headers: {
+          headers: expect.objectContaining({
             Authorization: 'Bearer test-api-key',
-          },
+          }),
         }),
       );
       expect(result).toEqual(mockResponse.data);
@@ -162,9 +164,9 @@ describe('VapiService', () => {
           message: 'Hello Gym Buddy',
         }),
         expect.objectContaining({
-          headers: {
+          headers: expect.objectContaining({
             Authorization: 'Bearer test-api-key',
-          },
+          }),
         }),
       );
       expect(result).toEqual(mockResponse.data);

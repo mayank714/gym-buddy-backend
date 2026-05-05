@@ -1,4 +1,12 @@
-import { Controller, Post, Body, Param, Logger, HttpException, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  Param,
+  Logger,
+  HttpException,
+  HttpStatus,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody, ApiResponse } from '@nestjs/swagger';
 import { VapiService } from './vapi.service';
 
@@ -24,14 +32,21 @@ export class VapiController {
   @ApiResponse({ status: 200, description: 'Webhook processed successfully' })
   @ApiResponse({ status: 400, description: 'Invalid webhook payload' })
   async handleWebhook(@Body() payload: any) {
-    this.logger.log(`[WEBHOOK_RECEIVED] Event type: ${payload.type}, callId: ${payload.callId}`);
+    this.logger.log(
+      `[WEBHOOK_RECEIVED] Event type: ${payload.type}, callId: ${payload.callId}`,
+    );
     try {
       const result = await this.vapiService.handleWebhook(payload);
-      this.logger.log(`[WEBHOOK_PROCESSED] Successfully processed: ${payload.type}`);
+      this.logger.log(
+        `[WEBHOOK_PROCESSED] Successfully processed: ${payload.type}`,
+      );
       return result;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`[WEBHOOK_ERROR] Failed to process webhook: ${errorMessage}`);
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
+      this.logger.error(
+        `[WEBHOOK_ERROR] Failed to process webhook: ${errorMessage}`,
+      );
       throw new HttpException(
         { error: 'Failed to process webhook', details: errorMessage },
         HttpStatus.BAD_REQUEST,
@@ -53,7 +68,8 @@ export class VapiController {
         userId,
       };
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[START_CALL] Failed: ${errorMessage}`);
       throw error;
     }
@@ -74,7 +90,7 @@ export class VapiController {
   @ApiResponse({ status: 400, description: 'Invalid input' })
   async sendMessage(
     @Param('userId') userId: string,
-    @Body('message') message: string,
+    @Body('message') _message: string,
   ) {
     this.logger.log(`[SEND_MESSAGE] Sending message to user: ${userId}`);
     try {
@@ -85,7 +101,8 @@ export class VapiController {
         userId,
       };
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[SEND_MESSAGE] Failed: ${errorMessage}`);
       throw error;
     }

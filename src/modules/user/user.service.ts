@@ -16,23 +16,31 @@ export class UserService {
   ) {}
 
   async createUser(createUserDto: CreateUserDto): Promise<User> {
-    this.logger.log(`[CREATE_USER] Starting user creation with email: ${createUserDto.email}`);
+    this.logger.log(
+      `[CREATE_USER] Starting user creation with email: ${createUserDto.email}`,
+    );
     const user = this.userRepository.create(createUserDto);
 
     // Create VAPI assistant for the user
     try {
-      this.logger.log(`[CREATE_USER] Creating VAPI assistant for: ${user.email}`);
+      this.logger.log(
+        `[CREATE_USER] Creating VAPI assistant for: ${user.email}`,
+      );
       const assistant = await this.vapiService.createAssistant(user.email);
       user.vapiAssistantId = assistant.id;
       this.logger.log(`[CREATE_USER] VAPI assistant created: ${assistant.id}`);
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : 'Unknown error';
-      this.logger.error(`[CREATE_USER] Failed to create VAPI assistant: ${errorMessage}`);
+      this.logger.error(
+        `[CREATE_USER] Failed to create VAPI assistant: ${errorMessage}`,
+      );
     }
 
     const savedUser = await this.userRepository.save(user);
-    this.logger.log(`[CREATE_USER] User created successfully with ID: ${savedUser.id}`);
+    this.logger.log(
+      `[CREATE_USER] User created successfully with ID: ${savedUser.id}`,
+    );
     return savedUser;
   }
 
@@ -81,10 +89,14 @@ export class UserService {
   }
 
   async getUserByEmail(email: string): Promise<User | null> {
-    this.logger.log(`[GET_USER_BY_EMAIL] Searching for user with email: ${email}`);
+    this.logger.log(
+      `[GET_USER_BY_EMAIL] Searching for user with email: ${email}`,
+    );
     const user = await this.userRepository.findOne({ where: { email } });
     if (!user) {
-      this.logger.warn(`[GET_USER_BY_EMAIL] User not found with email: ${email}`);
+      this.logger.warn(
+        `[GET_USER_BY_EMAIL] User not found with email: ${email}`,
+      );
       return null;
     }
     this.logger.log(`[GET_USER_BY_EMAIL] User found: ${user.id}`);

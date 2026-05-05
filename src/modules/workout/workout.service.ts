@@ -18,7 +18,9 @@ export class WorkoutService {
     exercises: any[],
     difficulty: string = 'medium',
   ): Promise<Workout> {
-    this.logger.log(`[CREATE_WORKOUT] Creating workout for user: ${userId}, name: ${name}`);
+    this.logger.log(
+      `[CREATE_WORKOUT] Creating workout for user: ${userId}, name: ${name}`,
+    );
     const workout = this.workoutRepository.create({
       userId,
       name,
@@ -34,12 +36,16 @@ export class WorkoutService {
   }
 
   async getUserWorkouts(userId: string): Promise<Workout[]> {
-    this.logger.log(`[GET_USER_WORKOUTS] Fetching workouts for user: ${userId}`);
+    this.logger.log(
+      `[GET_USER_WORKOUTS] Fetching workouts for user: ${userId}`,
+    );
     const workouts = await this.workoutRepository.find({
       where: { userId },
       order: { date: 'DESC' },
     });
-    this.logger.log(`[GET_USER_WORKOUTS] Retrieved ${workouts.length} workouts`);
+    this.logger.log(
+      `[GET_USER_WORKOUTS] Retrieved ${workouts.length} workouts`,
+    );
     return workouts;
   }
 
@@ -58,7 +64,9 @@ export class WorkoutService {
     id: string,
     status: 'planned' | 'in-progress' | 'completed',
   ): Promise<Workout | null> {
-    this.logger.log(`[UPDATE_WORKOUT_STATUS] Updating workout: ${id}, status: ${status}`);
+    this.logger.log(
+      `[UPDATE_WORKOUT_STATUS] Updating workout: ${id}, status: ${status}`,
+    );
     const workout = await this.getWorkoutById(id);
     if (!workout) {
       this.logger.warn(`[UPDATE_WORKOUT_STATUS] Workout not found: ${id}`);
@@ -70,17 +78,23 @@ export class WorkoutService {
   }
 
   async getCompletedWorkouts(userId: string): Promise<Workout[]> {
-    this.logger.log(`[GET_COMPLETED_WORKOUTS] Fetching completed workouts for user: ${userId}`);
+    this.logger.log(
+      `[GET_COMPLETED_WORKOUTS] Fetching completed workouts for user: ${userId}`,
+    );
     const workouts = await this.workoutRepository.find({
       where: { userId, status: 'completed' },
       order: { date: 'DESC' },
     });
-    this.logger.log(`[GET_COMPLETED_WORKOUTS] Retrieved ${workouts.length} completed workouts`);
+    this.logger.log(
+      `[GET_COMPLETED_WORKOUTS] Retrieved ${workouts.length} completed workouts`,
+    );
     return workouts;
   }
 
   async getTodaysWorkout(userId: string): Promise<Workout | null> {
-    this.logger.log(`[GET_TODAYS_WORKOUT] Fetching today's workout for user: ${userId}`);
+    this.logger.log(
+      `[GET_TODAYS_WORKOUT] Fetching today's workout for user: ${userId}`,
+    );
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -96,7 +110,9 @@ export class WorkoutService {
       .getMany();
 
     if (workouts.length > 0) {
-      this.logger.log(`[GET_TODAYS_WORKOUT] Today's workout found: ${workouts[0].id}`);
+      this.logger.log(
+        `[GET_TODAYS_WORKOUT] Today's workout found: ${workouts[0].id}`,
+      );
       return workouts[0];
     }
     this.logger.log(`[GET_TODAYS_WORKOUT] No workout for today`);

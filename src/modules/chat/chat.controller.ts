@@ -24,13 +24,18 @@ export class ChatController {
   @ApiResponse({ status: 201, description: 'Conversation created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   async createConversation(@Param('userId') userId: string) {
-    this.logger.log(`[CREATE_CONVERSATION] Creating conversation for user: ${userId}`);
+    this.logger.log(
+      `[CREATE_CONVERSATION] Creating conversation for user: ${userId}`,
+    );
     try {
       const conversation = await this.chatService.createConversation(userId);
-      this.logger.log(`[CREATE_CONVERSATION] Conversation created: ${conversation.id}`);
+      this.logger.log(
+        `[CREATE_CONVERSATION] Conversation created: ${conversation.id}`,
+      );
       return conversation;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[CREATE_CONVERSATION] Failed: ${errorMessage}`);
       throw error;
     }
@@ -40,7 +45,9 @@ export class ChatController {
   @ApiOperation({ summary: 'Get conversation history for a user' })
   @ApiResponse({ status: 200, description: 'Conversation history' })
   async getHistory(@Param('userId') userId: string) {
-    this.logger.log(`[GET_HISTORY] Fetching conversation history for user: ${userId}`);
+    this.logger.log(
+      `[GET_HISTORY] Fetching conversation history for user: ${userId}`,
+    );
     const history = await this.chatService.getConversationHistory(userId);
     this.logger.log(`[GET_HISTORY] Retrieved ${history.length} conversations`);
     return history;
@@ -51,16 +58,23 @@ export class ChatController {
   @ApiResponse({ status: 200, description: 'Conversation details' })
   @ApiResponse({ status: 404, description: 'Conversation not found' })
   async getConversation(@Param('conversationId') conversationId: string) {
-    this.logger.log(`[GET_CONVERSATION] Fetching conversation: ${conversationId}`);
-    const conversation = await this.chatService.getConversationById(conversationId);
+    this.logger.log(
+      `[GET_CONVERSATION] Fetching conversation: ${conversationId}`,
+    );
+    const conversation =
+      await this.chatService.getConversationById(conversationId);
     if (!conversation) {
-      this.logger.warn(`[GET_CONVERSATION] Conversation not found: ${conversationId}`);
+      this.logger.warn(
+        `[GET_CONVERSATION] Conversation not found: ${conversationId}`,
+      );
       throw new HttpException(
         { error: 'Conversation not found', statusCode: HttpStatus.NOT_FOUND },
         HttpStatus.NOT_FOUND,
       );
     }
-    this.logger.log(`[GET_CONVERSATION] Conversation found: ${conversation.id}`);
+    this.logger.log(
+      `[GET_CONVERSATION] Conversation found: ${conversation.id}`,
+    );
     return conversation;
   }
 
@@ -74,13 +88,20 @@ export class ChatController {
     @Body('sender') sender: string,
     @Body('message') message: string,
   ) {
-    this.logger.log(`[ADD_MESSAGE] Adding message to conversation: ${conversationId}`);
+    this.logger.log(
+      `[ADD_MESSAGE] Adding message to conversation: ${conversationId}`,
+    );
     try {
-      const updated = await this.chatService.addMessage(conversationId, sender, message);
+      const updated = await this.chatService.addMessage(
+        conversationId,
+        sender,
+        message,
+      );
       this.logger.log(`[ADD_MESSAGE] Message added successfully`);
       return updated;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[ADD_MESSAGE] Failed: ${errorMessage}`);
       if (errorMessage.includes('not found')) {
         throw new HttpException(
@@ -97,13 +118,16 @@ export class ChatController {
   @ApiResponse({ status: 200, description: 'Conversation ended' })
   @ApiResponse({ status: 404, description: 'Conversation not found' })
   async endConversation(@Param('conversationId') conversationId: string) {
-    this.logger.log(`[END_CONVERSATION] Ending conversation: ${conversationId}`);
+    this.logger.log(
+      `[END_CONVERSATION] Ending conversation: ${conversationId}`,
+    );
     try {
       const ended = await this.chatService.endConversation(conversationId);
       this.logger.log(`[END_CONVERSATION] Conversation ended: ${ended.id}`);
       return ended;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[END_CONVERSATION] Failed: ${errorMessage}`);
       if (errorMessage.includes('not found')) {
         throw new HttpException(
@@ -125,7 +149,9 @@ export class ChatController {
     @Body('transcript') transcript: string,
     @Body('exercises') exercises?: any[],
   ) {
-    this.logger.log(`[UPDATE_TRANSCRIPT] Updating transcript for: ${conversationId}`);
+    this.logger.log(
+      `[UPDATE_TRANSCRIPT] Updating transcript for: ${conversationId}`,
+    );
     try {
       const updated = await this.chatService.updateTranscript(
         conversationId,
@@ -135,7 +161,8 @@ export class ChatController {
       this.logger.log(`[UPDATE_TRANSCRIPT] Transcript updated: ${updated.id}`);
       return updated;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[UPDATE_TRANSCRIPT] Failed: ${errorMessage}`);
       if (errorMessage.includes('not found')) {
         throw new HttpException(

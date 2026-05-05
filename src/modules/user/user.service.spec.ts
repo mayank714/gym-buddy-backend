@@ -68,7 +68,7 @@ describe('UserService', () => {
         email: 'john@example.com',
         phone: '+1234567890',
         fitness_level: 'intermediate',
-        goals: ['build_muscle', 'lose_weight'],
+        goals: 'build_muscle,lose_weight',
       };
 
       const result = await service.createUser(createUserDto);
@@ -91,7 +91,7 @@ describe('UserService', () => {
         email: 'john@example.com',
         phone: '+1234567890',
         fitness_level: 'intermediate',
-        goals: ['build_muscle'],
+        goals: 'build_muscle',
       };
 
       const result = await service.createUser(createUserDto);
@@ -106,7 +106,7 @@ describe('UserService', () => {
         email: 'jane@example.com',
         phone: '+9876543210',
         fitness_level: 'beginner',
-        goals: ['build_muscle'],
+        goals: 'build_muscle',
       };
 
       await service.createUser(createUserDto);

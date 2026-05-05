@@ -15,10 +15,10 @@ describe('ChatService', () => {
     messages: JSON.stringify([]),
     status: 'active',
     startedAt: new Date(),
-    endedAt: null,
-    duration: null,
-    transcript: null,
-    exerciseRecommendations: null,
+    endedAt: undefined,
+    duration: undefined,
+    transcript: undefined,
+    exerciseRecommendations: undefined,
     createdAt: new Date(),
     updatedAt: new Date(),
   };
@@ -28,7 +28,9 @@ describe('ChatService', () => {
       create: jest.fn().mockReturnValue(mockConversation),
       save: jest.fn().mockResolvedValue(mockConversation),
       find: jest.fn().mockResolvedValue([mockConversation]),
-      findOne: jest.fn().mockResolvedValue(mockConversation),
+      findOne: jest
+        .fn()
+        .mockImplementation(() => Promise.resolve({ ...mockConversation })),
       delete: jest.fn().mockResolvedValue({ affected: 1 }),
     };
 
@@ -243,7 +245,7 @@ describe('ChatService', () => {
       await service.updateTranscript('1', transcript);
 
       const saveCall = mockConversationRepository.save.mock.calls[0][0];
-      expect(saveCall.exerciseRecommendations).toBeNull();
+      expect(saveCall.exerciseRecommendations).toBeUndefined();
     });
   });
 });

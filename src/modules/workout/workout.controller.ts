@@ -30,7 +30,9 @@ export class WorkoutController {
     @Body('exercises') exercises: any[],
     @Body('difficulty') difficulty: string = 'medium',
   ) {
-    this.logger.log(`[CREATE_WORKOUT] Creating workout for user: ${userId}, name: ${name}`);
+    this.logger.log(
+      `[CREATE_WORKOUT] Creating workout for user: ${userId}, name: ${name}`,
+    );
     try {
       const workout = await this.workoutService.createWorkout(
         userId,
@@ -41,7 +43,8 @@ export class WorkoutController {
       this.logger.log(`[CREATE_WORKOUT] Workout created: ${workout.id}`);
       return workout;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[CREATE_WORKOUT] Failed: ${errorMessage}`);
       throw error;
     }
@@ -51,9 +54,13 @@ export class WorkoutController {
   @ApiOperation({ summary: 'Get all workouts for a user' })
   @ApiResponse({ status: 200, description: 'List of workouts' })
   async getUserWorkouts(@Param('userId') userId: string) {
-    this.logger.log(`[GET_USER_WORKOUTS] Fetching workouts for user: ${userId}`);
+    this.logger.log(
+      `[GET_USER_WORKOUTS] Fetching workouts for user: ${userId}`,
+    );
     const workouts = await this.workoutService.getUserWorkouts(userId);
-    this.logger.log(`[GET_USER_WORKOUTS] Retrieved ${workouts.length} workouts`);
+    this.logger.log(
+      `[GET_USER_WORKOUTS] Retrieved ${workouts.length} workouts`,
+    );
     return workouts;
   }
 
@@ -84,7 +91,9 @@ export class WorkoutController {
     @Param('id') id: string,
     @Body('status') status: 'planned' | 'in-progress' | 'completed',
   ) {
-    this.logger.log(`[UPDATE_STATUS] Updating workout: ${id}, status: ${status}`);
+    this.logger.log(
+      `[UPDATE_STATUS] Updating workout: ${id}, status: ${status}`,
+    );
     try {
       const workout = await this.workoutService.updateWorkoutStatus(id, status);
       if (!workout) {
@@ -97,7 +106,8 @@ export class WorkoutController {
       this.logger.log(`[UPDATE_STATUS] Workout updated: ${workout.id}`);
       return workout;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[UPDATE_STATUS] Failed: ${errorMessage}`);
       throw error;
     }
@@ -107,9 +117,13 @@ export class WorkoutController {
   @ApiOperation({ summary: 'Get completed workouts' })
   @ApiResponse({ status: 200, description: 'List of completed workouts' })
   async getCompletedWorkouts(@Param('userId') userId: string) {
-    this.logger.log(`[GET_COMPLETED] Fetching completed workouts for user: ${userId}`);
+    this.logger.log(
+      `[GET_COMPLETED] Fetching completed workouts for user: ${userId}`,
+    );
     const workouts = await this.workoutService.getCompletedWorkouts(userId);
-    this.logger.log(`[GET_COMPLETED] Retrieved ${workouts.length} completed workouts`);
+    this.logger.log(
+      `[GET_COMPLETED] Retrieved ${workouts.length} completed workouts`,
+    );
     return workouts;
   }
 
@@ -117,10 +131,14 @@ export class WorkoutController {
   @ApiOperation({ summary: "Get today's workout" })
   @ApiResponse({ status: 200, description: "Today's workout or null" })
   async getTodaysWorkout(@Param('userId') userId: string) {
-    this.logger.log(`[GET_TODAY_WORKOUT] Fetching today's workout for user: ${userId}`);
+    this.logger.log(
+      `[GET_TODAY_WORKOUT] Fetching today's workout for user: ${userId}`,
+    );
     const workout = await this.workoutService.getTodaysWorkout(userId);
     if (workout) {
-      this.logger.log(`[GET_TODAY_WORKOUT] Today's workout found: ${workout.id}`);
+      this.logger.log(
+        `[GET_TODAY_WORKOUT] Today's workout found: ${workout.id}`,
+      );
     } else {
       this.logger.log(`[GET_TODAY_WORKOUT] No workout for today`);
     }
@@ -138,7 +156,8 @@ export class WorkoutController {
       this.logger.log(`[DELETE_WORKOUT] Workout deleted: ${id}`);
       return { message: 'Workout deleted successfully', id };
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      const errorMessage =
+        error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`[DELETE_WORKOUT] Failed: ${errorMessage}`);
       throw error;
     }

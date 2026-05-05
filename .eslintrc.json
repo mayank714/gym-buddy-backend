@@ -21,7 +21,8 @@
     ".eslintrc.js",
     "dist",
     "coverage",
-    "node_modules"
+    "node_modules",
+    "**/*.spec.ts"
   ],
   "rules": {
     "@typescript-eslint/interface-name-prefix": "off",

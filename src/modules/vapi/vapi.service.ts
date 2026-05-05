@@ -62,7 +62,9 @@ export class VapiService {
         )
         .toPromise();
 
-      this.logger.log(`[CREATE_ASSISTANT] Assistant created: ${response?.data.id}`);
+      this.logger.log(
+        `[CREATE_ASSISTANT] Assistant created: ${response?.data.id}`,
+      );
       return response?.data;
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -78,7 +80,9 @@ export class VapiService {
   }
 
   async startPhoneCall(assistantId: string, phoneNumber: string) {
-    this.logger.log(`[START_PHONE_CALL] Initiating call to: ${phoneNumber}, assistantId: ${assistantId}`);
+    this.logger.log(
+      `[START_PHONE_CALL] Initiating call to: ${phoneNumber}, assistantId: ${assistantId}`,
+    );
     try {
       const response = await this.httpService
         .post(
@@ -96,7 +100,9 @@ export class VapiService {
         )
         .toPromise();
 
-      this.logger.log(`[START_PHONE_CALL] Phone call initiated: ${response?.data.callId}`);
+      this.logger.log(
+        `[START_PHONE_CALL] Phone call initiated: ${response?.data.callId}`,
+      );
       return response?.data;
     } catch (error) {
       const errorMessage =
@@ -107,7 +113,9 @@ export class VapiService {
   }
 
   async sendChatMessage(assistantId: string, message: string) {
-    this.logger.log(`[SEND_CHAT_MESSAGE] Sending message to assistant: ${assistantId}`);
+    this.logger.log(
+      `[SEND_CHAT_MESSAGE] Sending message to assistant: ${assistantId}`,
+    );
     try {
       const response = await this.httpService
         .post(

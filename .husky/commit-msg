@@ -2,7 +2,7 @@
 # Commit message validation hook
 # Enforces conventional commits format
 
-npx --no commitlint --edit "$1" || {
+npx --no-install commitlint --edit "$1" || {
   echo ""
   echo "❌ Commit message validation failed!"
   echo ""

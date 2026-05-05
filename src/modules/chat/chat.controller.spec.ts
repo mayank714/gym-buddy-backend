@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { HttpException } from '@nestjs/common';
 import { ChatController } from './chat.controller';
 import { ChatService } from './chat.service';
 import { Conversation } from '../../entities/conversation.entity';
@@ -13,10 +14,10 @@ describe('ChatController', () => {
     messages: JSON.stringify([]),
     status: 'active',
     startedAt: new Date(),
-    endedAt: null,
-    duration: null,
-    transcript: null,
-    exerciseRecommendations: null,
+    endedAt: undefined,
+    duration: undefined,
+    transcript: undefined,
+    exerciseRecommendations: undefined,
     createdAt: new Date(),
     updatedAt: new Date(),
   };
@@ -188,6 +189,88 @@ describe('ChatController', () => {
         'Transcript',
         exercises,
       );
+    });
+  });
+
+  describe('error paths', () => {
+    it('createConversation propagates Error', async () => {
+      mockChatService.createConversation.mockRejectedValueOnce(
+        new Error('boom'),
+      );
+      await expect(controller.createConversation('u')).rejects.toThrow('boom');
+    });
+
+    it('createConversation propagates non-Error', async () => {
+      mockChatService.createConversation.mockRejectedValueOnce('x');
+      await expect(controller.createConversation('u')).rejects.toBe('x');
+    });
+
+    it('getConversation throws 404 when missing', async () => {
+      mockChatService.getConversationById.mockResolvedValueOnce(null);
+      await expect(controller.getConversation('miss')).rejects.toThrow(
+        HttpException,
+      );
+    });
+
+    it('addMessage maps "not found" Error to 404', async () => {
+      mockChatService.addMessage.mockRejectedValueOnce(
+        new Error('Conversation not found'),
+      );
+      await expect(controller.addMessage('1', 'u', 'm')).rejects.toThrow(
+        HttpException,
+      );
+    });
+
+    it('addMessage rethrows other Error', async () => {
+      mockChatService.addMessage.mockRejectedValueOnce(new Error('boom'));
+      await expect(controller.addMessage('1', 'u', 'm')).rejects.toThrow(
+        'boom',
+      );
+    });
+
+    it('addMessage rethrows non-Error', async () => {
+      mockChatService.addMessage.mockRejectedValueOnce('x');
+      await expect(controller.addMessage('1', 'u', 'm')).rejects.toBe('x');
+    });
+
+    it('endConversation maps "not found" to 404', async () => {
+      mockChatService.endConversation.mockRejectedValueOnce(
+        new Error('Conversation not found'),
+      );
+      await expect(controller.endConversation('1')).rejects.toThrow(
+        HttpException,
+      );
+    });
+
+    it('endConversation rethrows other Error', async () => {
+      mockChatService.endConversation.mockRejectedValueOnce(new Error('boom'));
+      await expect(controller.endConversation('1')).rejects.toThrow('boom');
+    });
+
+    it('endConversation rethrows non-Error', async () => {
+      mockChatService.endConversation.mockRejectedValueOnce('x');
+      await expect(controller.endConversation('1')).rejects.toBe('x');
+    });
+
+    it('updateTranscript maps "not found" to 404', async () => {
+      mockChatService.updateTranscript.mockRejectedValueOnce(
+        new Error('Conversation not found'),
+      );
+      await expect(controller.updateTranscript('1', 't')).rejects.toThrow(
+        HttpException,
+      );
+    });
+
+    it('updateTranscript rethrows other Error', async () => {
+      mockChatService.updateTranscript.mockRejectedValueOnce(new Error('boom'));
+      await expect(controller.updateTranscript('1', 't')).rejects.toThrow(
+        'boom',
+      );
+    });
+
+    it('updateTranscript rethrows non-Error', async () => {
+      mockChatService.updateTranscript.mockRejectedValueOnce('x');
+      await expect(controller.updateTranscript('1', 't')).rejects.toBe('x');
     });
   });
 });

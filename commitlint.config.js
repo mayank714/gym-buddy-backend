@@ -1,6 +1,3 @@
-{
-  "name": "gym-buddy",
-  "extends": [
-    "@commitlint/config-conventional"
-  ]
-}
+module.exports = {
+  extends: ['@commitlint/config-conventional'],
+};
