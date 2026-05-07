@@ -1,7 +1,7 @@
 {
-  "name": "gym-buddy",
+  "name": "fitai",
   "version": "1.0.0",
-  "description": "AI-powered Gym Buddy & Trainer using VAPI Voice and Chat",
+  "description": "FitAI — AI-Powered Personal Fitness Assistant using VAPI Voice and Chat",
   "main": "dist/main.js",
   "author": "Mayank Verma",
   "license": "ISC",

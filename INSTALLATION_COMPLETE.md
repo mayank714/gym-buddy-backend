@@ -1,8 +1,8 @@
-# ✅ Gym Buddy Installation Complete!
+# ✅ FitAI Installation Complete!
 
 ## 🎉 Congratulations!
 
-Your Gym Buddy project has been successfully created with **45+ files** and is ready to use!
+Your FitAI project has been successfully created with **45+ files** and is ready to use!
 
 ---
 
@@ -65,7 +65,7 @@ Your Gym Buddy project has been successfully created with **45+ files** and is r
 
 ### Step 2: Configure Environment
 ```bash
-cd /Users/mayankverma/gym-buddy
+cd /Users/mayankverma/Documents/codeHub/fitai
 nano .env
 # Add your VAPI_API_KEY
 ```
@@ -93,7 +93,7 @@ npm run start:dev
 ## 📁 Project Location
 
 ```
-/Users/mayankverma/gym-buddy
+/Users/mayankverma/Documents/codeHub/fitai
 ```
 
 ---
@@ -162,7 +162,7 @@ Full reference: `API_DOCUMENTATION.md`
 ## 🎯 Project Structure
 
 ```
-/Users/mayankverma/gym-buddy/
+/Users/mayankverma/fitai/
 ├── src/                    # Source code
 │   ├── modules/            # 5 feature modules
 │   ├── entities/           # 3 database schemas
@@ -243,7 +243,7 @@ PORT=3001 npm run start:dev
 
 ### "Database error"
 ```bash
-rm gym-buddy.db
+rm fitai.db
 npm run start:dev  # Creates fresh DB
 ```
 
@@ -311,7 +311,7 @@ npm run start:dev  # Creates fresh DB
 
 ## 🎉 You're Ready!
 
-Everything is set up and ready to go. Your Gym Buddy backend is:
+Everything is set up and ready to go. Your FitAI backend is:
 
 ✅ Fully functional  
 ✅ Well documented  
@@ -333,7 +333,7 @@ Everything is set up and ready to go. Your Gym Buddy backend is:
 ## 🚀 Get Started Now!
 
 ```bash
-cd /Users/mayankverma/gym-buddy
+cd /Users/mayankverma/Documents/codeHub/fitai
 npm install
 cp .env.example .env
 # Edit .env with VAPI_API_KEY
@@ -353,7 +353,7 @@ Then visit: **http://localhost:3000/api/docs**
 
 ---
 
-**🏋️ Welcome to Gym Buddy! Let's build something amazing! 💪**
+**🏋️ Welcome to FitAI! Let's build something amazing! 💪**
 
 ---
 

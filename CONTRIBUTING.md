@@ -1,6 +1,6 @@
-# 🤝 Contributing to Gym Buddy
+# 🤝 Contributing to FitAI
 
-Thank you for your interest in contributing to Gym Buddy! This document provides guidelines and instructions for contributing to the project.
+Thank you for your interest in contributing to FitAI! This document provides guidelines and instructions for contributing to the project.
 
 ---
 
@@ -24,8 +24,8 @@ We are committed to providing a welcoming and inclusive environment. Please:
 ### 2. Clone Your Fork
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/gym-buddy.git
-cd gym-buddy
+git clone https://github.com/YOUR_USERNAME/fitai.git
+cd fitai
 ```
 
 ### 3. Create Feature Branch
@@ -413,7 +413,7 @@ Contributors recognized in:
 
 ## 🙏 Thank You!
 
-Your contributions help make Gym Buddy better for everyone. We appreciate your time and effort!
+Your contributions help make FitAI better for everyone. We appreciate your time and effort!
 
 ---
 

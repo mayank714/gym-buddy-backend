@@ -1,6 +1,6 @@
-# 🚀 Gym Buddy - Complete Setup Guide
+# 🚀 FitAI - Complete Setup Guide
 
-This guide walks you through setting up the Gym Buddy project from scratch to running it locally and deploying to production.
+This guide walks you through setting up the FitAI project from scratch to running it locally and deploying to production.
 
 ---
 
@@ -74,15 +74,15 @@ You have two options:
 **Option A: Fresh Installation** (Recommended)
 ```bash
 # Start from scratch
-mkdir gym-buddy-project
-cd gym-buddy-project
+mkdir fitai-project
+cd fitai-project
 ```
 
 **Option B: Clone from Git**
 ```bash
 # Clone existing repository (if available)
-git clone https://github.com/yourusername/gym-buddy.git
-cd gym-buddy
+git clone https://github.com/yourusername/fitai.git
+cd fitai
 ```
 
 ---
@@ -93,7 +93,7 @@ cd gym-buddy
 
 ```bash
 # If starting fresh, you have the project files already at:
-cd /Users/mayankverma/gym-buddy
+cd /Users/mayankverma/Documents/codeHub/fitai
 ```
 
 ### Step 2: Install Dependencies
@@ -140,7 +140,7 @@ VAPI_BASE_URL=https://api.vapi.ai
 
 # ===== Database Configuration =====
 DATABASE_TYPE=sqlite
-DATABASE_NAME=gym-buddy.db
+DATABASE_NAME=fitai.db
 
 # ===== Webhook Configuration =====
 WEBHOOK_SECRET=super_secret_webhook_key_here
@@ -196,7 +196,7 @@ If you want to manually configure:
 ```bash
 # SQLite is already configured
 # Database file creates automatically on first run
-# Location: gym-buddy/gym-buddy.db
+# Location: fitai/fitai.db
 
 # No additional setup needed!
 ```
@@ -211,11 +211,11 @@ brew install postgresql  # macOS
 # or sudo apt-get install postgresql  # Linux
 
 # 2. Create database
-createdb gym_buddy
+createdb fitai
 
 # 3. Update .env
 DATABASE_TYPE=postgres
-DATABASE_URL=postgresql://user:password@localhost:5432/gym_buddy
+DATABASE_URL=postgresql://user:password@localhost:5432/fitai
 
 # 4. Install pg driver
 npm install pg
@@ -227,10 +227,10 @@ npm install pg
 # After running the app, check database
 ls -la | grep .db
 
-# Should show: gym-buddy.db
+# Should show: fitai.db
 
 # View database contents (SQLite)
-sqlite3 gym-buddy.db ".tables"
+sqlite3 fitai.db ".tables"
 # Should show: users, conversations, workouts
 ```
 
@@ -247,7 +247,7 @@ npm run start:dev
 # Output should show:
 # [Nest] 12345  - 01/15/2024, 10:30:00 AM     LOG [NestFactory] Starting Nest application...
 # [Nest] 12345  - 01/15/2024, 10:30:00 AM     LOG [InstanceLoader] AppModule dependencies initialized +XXms
-# 🏋️ Gym Buddy Server running on http://localhost:3000
+# 🏋️ FitAI Server running on http://localhost:3000
 # 📚 API Docs: http://localhost:3000/api/docs
 ```
 
@@ -376,7 +376,7 @@ npm run start:dev
 **Solution:**
 ```bash
 # Remove corrupted database
-rm gym-buddy.db
+rm fitai.db
 
 # Restart app (will create fresh database)
 npm run start:dev
@@ -418,13 +418,13 @@ docker-compose down
 
 ```bash
 # Build image
-docker build -t gym-buddy .
+docker build -t fitai .
 
 # Run container
 docker run -p 3000:3000 \
   -e VAPI_API_KEY=your_key \
   -e NODE_ENV=development \
-  gym-buddy
+  fitai
 
 # Access: http://localhost:3000
 ```
@@ -435,7 +435,7 @@ docker run -p 3000:3000 \
 version: '3.8'
 
 services:
-  gym-buddy:
+  fitai:
     build: .
     ports:
       - "3000:3000"
@@ -462,7 +462,7 @@ npm install -g heroku
 heroku login
 
 # 3. Create app
-heroku create gym-buddy-app
+heroku create fitai-app
 
 # 4. Set environment variables
 heroku config:set VAPI_API_KEY=your_key
@@ -486,7 +486,7 @@ sudo apt-get install -y nodejs
 
 # 3. Clone repository
 git clone your_repo
-cd gym-buddy
+cd fitai
 
 # 4. Install dependencies
 npm install
@@ -500,7 +500,7 @@ npm run build
 
 # 7. Use PM2 for process management
 npm install -g pm2
-pm2 start dist/main.js --name "gym-buddy"
+pm2 start dist/main.js --name "fitai"
 pm2 startup
 pm2 save
 ```
@@ -509,11 +509,11 @@ pm2 save
 
 ```bash
 # 1. Build Docker image
-docker build -t gym-buddy:latest .
+docker build -t fitai:latest .
 
 # 2. Push to Docker Hub
-docker tag gym-buddy:latest yourusername/gym-buddy:latest
-docker push yourusername/gym-buddy:latest
+docker tag fitai:latest yourusername/fitai:latest
+docker push yourusername/fitai:latest
 
 # 3. Deploy on any Docker-compatible platform
 # (AWS ECS, DigitalOcean App Platform, etc.)
@@ -545,7 +545,7 @@ curl https://yourdomain.com/health
 # Response should be:
 {
   "status": "ok",
-  "message": "Gym Buddy Server is running 🏋️",
+  "message": "FitAI Server is running 🏋️",
   "timestamp": "2024-01-15T..."
 }
 ```
@@ -558,7 +558,7 @@ npm run start:dev
 # Logs appear in console
 
 # Production (with PM2)
-pm2 logs gym-buddy
+pm2 logs fitai
 
 # Production (with Docker)
 docker logs container_id
@@ -568,10 +568,10 @@ docker logs container_id
 
 ```bash
 # Copy database file
-cp gym-buddy.db gym-buddy.db.backup
+cp fitai.db fitai.db.backup
 
 # Backup to cloud storage
-aws s3 cp gym-buddy.db.backup s3://your-bucket/backups/
+aws s3 cp fitai.db.backup s3://your-bucket/backups/
 ```
 
 ---
@@ -584,7 +584,7 @@ Use this to verify everything is working:
 - [ ] Dependencies installed (`npm list`)
 - [ ] .env file created and configured
 - [ ] VAPI API key in .env
-- [ ] Database created (gym-buddy.db exists)
+- [ ] Database created (fitai.db exists)
 - [ ] Server runs without errors (`npm run start:dev`)
 - [ ] Health check works (GET /health returns 200)
 - [ ] Swagger docs accessible (http://localhost:3000/api/docs)
@@ -595,7 +595,7 @@ Use this to verify everything is working:
 
 ## 🎉 You're All Set!
 
-If you've completed all steps, your Gym Buddy application is ready!
+If you've completed all steps, your FitAI application is ready!
 
 **Next Steps:**
 1. Explore the [API Documentation](./API_DOCUMENTATION.md)

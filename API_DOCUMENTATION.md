@@ -1,4 +1,4 @@
-# 🏋️ Gym Buddy API Documentation
+# 🏋️ FitAI API Documentation
 
 **Version:** 1.0.0  
 **Status:** Production Ready  
@@ -24,7 +24,7 @@
 
 ## 📱 Project Overview
 
-**Gym Buddy** is an AI-powered gym training and motivation assistant built with Nest.js and VAPI voice/chat API. It acts as your personal gym trainer, providing:
+**FitAI** is an AI-powered gym training and motivation assistant built with Nest.js and VAPI voice/chat API. It acts as your personal gym trainer, providing:
 
 - **Personalized Workout Plans**: Based on fitness level, goals, and injuries
 - **Real-time Coaching**: Form tips, breathing techniques, and exercise guidance
@@ -56,7 +56,7 @@
 
 ```bash
 # Clone the project
-cd gym-buddy
+cd fitai
 
 # Install dependencies
 npm install
@@ -91,18 +91,18 @@ The system creates an assistant for each user with:
 
 ```json
 {
-  "name": "Gym Buddy for [user-email]",
+  "name": "FitAI for [user-email]",
   "model": {
     "provider": "openai",
     "model": "gpt-4",
     "temperature": 0.7,
-    "systemPrompt": "You are Gym Buddy..."
+    "systemPrompt": "You are FitAI..."
   },
   "voice": {
     "provider": "google",
     "voiceId": "en-US-Neural2-C"
   },
-  "firstMessage": "Hey! 🏋️ I'm your Gym Buddy!",
+  "firstMessage": "Hey! 🏋️ I'm your FitAI!",
   "endCallMessage": "Great session! Keep up the momentum! 💪"
 }
 ```
@@ -151,7 +151,7 @@ GET /health
 ```json
 {
   "status": "ok",
-  "message": "Gym Buddy Server is running 🏋️",
+  "message": "FitAI Server is running 🏋️",
   "timestamp": "2024-01-15T10:30:00Z"
 }
 ```
@@ -546,7 +546,7 @@ VAPI will send webhooks to your `/vapi/webhook` endpoint. Handle these events:
 The AI uses this system prompt (customizable):
 
 ```
-You are Gym Buddy, an enthusiastic and knowledgeable AI gym trainer and motivational coach.
+You are FitAI, an enthusiastic and knowledgeable AI gym trainer and motivational coach.
 
 Key Responsibilities:
 1. MOTIVATE: Use energetic language, celebrate achievements, push users to goals
@@ -592,7 +592,7 @@ POST /users
 # 2. Create first conversation
 POST /chat/conversation/create/:userId
 
-# 3. User can now call or chat with Gym Buddy
+# 3. User can now call or chat with FitAI
 ```
 
 ### Workflow 2: Voice Call Session
@@ -620,7 +620,7 @@ GET /chat/conversation/:conversationId
 POST /workouts
 {
   "userId": "...",
-  "name": "Gym Buddy Recommended: Upper Body",
+  "name": "FitAI Recommended: Upper Body",
   "exercises": [...],
   "difficulty": "intermediate"
 }
@@ -772,4 +772,4 @@ For issues or questions:
 ---
 
 **Last Updated:** January 2024  
-**Maintained by:** Gym Buddy Team
+**Maintained by:** FitAI Team

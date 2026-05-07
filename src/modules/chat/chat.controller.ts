@@ -20,7 +20,7 @@ export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
   @Post('conversation/create/:userId')
-  @ApiOperation({ summary: 'Create a new conversation with Gym Buddy' })
+  @ApiOperation({ summary: 'Create a new conversation with FitAI' })
   @ApiResponse({ status: 201, description: 'Conversation created' })
   @ApiResponse({ status: 400, description: 'Invalid input' })
   async createConversation(@Param('userId') userId: string) {

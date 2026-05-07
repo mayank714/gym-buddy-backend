@@ -230,7 +230,7 @@ src/modules/user/
 ## ✨ Key Files Modified/Created
 
 ```
-gym-buddy/
+fitai/
 ├── package.json                    ✨ Updated with scripts & deps
 ├── jest.config.js                  ✨ Updated with coverage threshold
 ├── .eslintrc.json                  ✨ Enhanced rules

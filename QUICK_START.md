@@ -1,4 +1,4 @@
-# 🎯 Gym Buddy - Quick Reference Guide
+# 🎯 FitAI - Quick Reference Guide
 
 **TL;DR** - Essential commands and endpoints at a glance.
 
@@ -7,7 +7,7 @@
 ## ⚡ Installation (5 Minutes)
 
 ```bash
-cd /Users/mayankverma/gym-buddy
+cd /Users/mayankverma/Documents/codeHub/fitai
 npm install
 cp .env.example .env
 # Edit .env: Add VAPI_API_KEY
@@ -162,8 +162,8 @@ npm test -- --coverage
 docker-compose up -d
 
 # Production
-docker build -t gym-buddy .
-docker run -p 3000:3000 -e VAPI_API_KEY=key gym-buddy
+docker build -t fitai .
+docker run -p 3000:3000 -e VAPI_API_KEY=key fitai
 ```
 
 ---
@@ -181,7 +181,7 @@ npm run start:debug
 npm run start:dev  # Logs in console
 
 # Database viewer
-sqlite3 gym-buddy.db ".tables"
+sqlite3 fitai.db ".tables"
 ```
 
 ---
@@ -240,7 +240,7 @@ npm cache clean --force
 
 **Database error?**
 ```bash
-rm gym-buddy.db
+rm fitai.db
 npm run start:dev  # Creates fresh DB
 ```
 
@@ -297,7 +297,7 @@ cat .env | grep VAPI
 ```bash
 git init
 git add .
-git commit -m "Initial Gym Buddy project"
+git commit -m "Initial FitAI project"
 git remote add origin your_repo
 git push -u origin main
 ```

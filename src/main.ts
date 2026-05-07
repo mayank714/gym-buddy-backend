@@ -11,8 +11,8 @@ async function bootstrap() {
 
   // Swagger Setup
   const config = new DocumentBuilder()
-    .setTitle('Gym Buddy API')
-    .setDescription('AI-powered Gym Buddy & Trainer - Voice and Chat Assistant')
+    .setTitle('FitAI API')
+    .setDescription('FitAI — AI-Powered Personal Fitness Assistant')
     .setVersion('1.0.0')
     .addTag('health', 'Health check endpoints')
     .addTag('chat', 'Chat and conversation endpoints')
@@ -26,7 +26,7 @@ async function bootstrap() {
 
   const PORT = process.env.PORT || 3000;
   await app.listen(PORT);
-  console.log(`🏋️ Gym Buddy Server running on http://localhost:${PORT}`);
+  console.log(`🤖 FitAI Server running on http://localhost:${PORT}`);
   console.log(`📚 API Docs: http://localhost:${PORT}/api/docs`);
 }
 

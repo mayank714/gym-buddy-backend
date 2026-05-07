@@ -124,7 +124,7 @@ src/modules/user/
 ## 📋 Folder Structure
 
 ```
-gym-buddy/
+fitai/
 ├── .husky/              ← Git hooks
 ├── src/
 │   ├── modules/         ← Features (user, chat, workout, vapi, health)

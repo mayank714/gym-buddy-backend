@@ -1,13 +1,13 @@
-# 📁 Gym Buddy Project Structure
+# 📁 FitAI Project Structure
 
-Complete guide to the Gym Buddy project structure, file organization, and where to find everything.
+Complete guide to the FitAI project structure, file organization, and where to find everything.
 
 ---
 
 ## 📦 Project Root Structure
 
 ```
-gym-buddy/
+fitai/
 ├── src/                          # Source code
 ├── dist/                         # Compiled output (generated)
 ├── node_modules/                 # Dependencies (generated)
@@ -434,7 +434,7 @@ src/entities/feature-name.entity.ts
 ## 🗂️ Full File Tree
 
 ```
-gym-buddy/
+fitai/
 ├── src/
 │   ├── main.ts
 │   ├── app.module.ts

@@ -1,6 +1,6 @@
 # 📝 CHANGELOG
 
-All notable changes to Gym Buddy will be documented in this file.
+All notable changes to FitAI will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -203,7 +203,7 @@ If upgrading from pre-release versions:
 
 ```bash
 # Back up your database
-cp gym-buddy.db gym-buddy.db.backup
+cp fitai.db fitai.db.backup
 
 # Install new version
 npm install
@@ -219,8 +219,8 @@ npm run start
 
 ## 🔗 Resources
 
-- [GitHub Issues](https://github.com/yourusername/gym-buddy/issues)
-- [GitHub Discussions](https://github.com/yourusername/gym-buddy/discussions)
+- [GitHub Issues](https://github.com/yourusername/fitai/issues)
+- [GitHub Discussions](https://github.com/yourusername/fitai/discussions)
 - [API Documentation](./API_DOCUMENTATION.md)
 - [VAPI Docs](https://docs.vapi.ai)
 

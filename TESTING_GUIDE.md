@@ -161,7 +161,7 @@ git commit -m "..." --no-verify
 ## Project Structure
 
 ```
-gym-buddy/
+fitai/
 ├── src/
 │   ├── modules/           # Feature modules
 │   │   ├── health/       # Health check (100% covered ✅)

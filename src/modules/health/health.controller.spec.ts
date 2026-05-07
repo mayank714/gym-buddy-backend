@@ -22,7 +22,7 @@ describe('HealthController', () => {
 
       expect(result).toBeDefined();
       expect(result.status).toBe('ok');
-      expect(result.message).toBe('Gym Buddy Server is running 🏋️');
+      expect(result.message).toBe('FitAI Server is running 🤖');
       expect(result.timestamp).toBeInstanceOf(Date);
     });
 

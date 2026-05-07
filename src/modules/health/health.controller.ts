@@ -10,7 +10,7 @@ export class HealthController {
   health() {
     return {
       status: 'ok',
-      message: 'Gym Buddy Server is running 🏋️',
+      message: 'FitAI Server is running 🤖',
       timestamp: new Date(),
     };
   }

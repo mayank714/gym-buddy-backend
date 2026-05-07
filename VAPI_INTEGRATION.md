@@ -1,6 +1,6 @@
-# 🏋️ Gym Buddy - VAPI Integration Guide
+# 🏋️ FitAI - VAPI Integration Guide
 
-This document explains what you need from VAPI and how to configure it for the Gym Buddy project.
+This document explains what you need from VAPI and how to configure it for the FitAI project.
 
 ---
 
@@ -23,24 +23,24 @@ VAPI_API_KEY=your_api_key_here
 
 ### 2. **Assistant Configuration**
 
-VAPI allows you to create Assistants with specific configurations. The Gym Buddy system creates an assistant per user with:
+VAPI allows you to create Assistants with specific configurations. The FitAI system creates an assistant per user with:
 
 **Configuration Template:**
 ```json
 {
-  "name": "Gym Buddy for user@example.com",
+  "name": "FitAI for user@example.com",
   "model": {
     "provider": "openai",
     "model": "gpt-4",
     "temperature": 0.7,
-    "systemPrompt": "You are Gym Buddy, an AI trainer..."
+    "systemPrompt": "You are FitAI, an AI trainer..."
   },
   "voice": {
     "provider": "google",
     "voiceId": "en-US-Neural2-C",
     "speed": 1.0
   },
-  "firstMessage": "Hey! 🏋️ I'm your Gym Buddy! Ready to crush some workouts today?",
+  "firstMessage": "Hey! 🏋️ I'm your FitAI! Ready to crush some workouts today?",
   "endCallMessage": "Great session! Keep up the momentum! 💪",
   "variableValues": {
     "userEmail": "user@example.com"
@@ -171,7 +171,7 @@ VAPI_PHONE_NUMBER_ID=phone_number_id_here
   "type": "call-ended",
   "callId": "call_abc123",
   "duration": 600,
-  "transcript": "Gym Buddy: Hey! Ready to workout?\nUser: Yes, chest today\n...",
+  "transcript": "FitAI: Hey! Ready to workout?\nUser: Yes, chest today\n...",
   "recordingUrl": "https://storage.vapi.ai/...",
   "costCents": 15
 }
@@ -212,7 +212,7 @@ Headers:
 
 Body:
 {
-  "name": "Gym Buddy for user@example.com",
+  "name": "FitAI for user@example.com",
   "model": {
     "provider": "openai",
     "model": "gpt-4",
@@ -228,7 +228,7 @@ Body:
 Response:
 {
   "id": "asst_xyz789",
-  "name": "Gym Buddy for user@example.com",
+  "name": "FitAI for user@example.com",
   "createdAt": "2024-01-15T10:30:00Z"
 }
 ```
@@ -384,7 +384,7 @@ WEBHOOK_URL=https://yourdomain.com/vapi/webhook
 WEBHOOK_SECRET=your_webhook_secret
 
 # Database
-DATABASE_NAME=gym-buddy-prod.db
+DATABASE_NAME=fitai-prod.db
 # Or PostgreSQL connection string
 ```
 
@@ -443,7 +443,7 @@ DATABASE_NAME=gym-buddy-prod.db
 - Discord: https://discord.gg/vapi
 - Docs: https://docs.vapi.ai
 
-**Gym Buddy Support:**
+**FitAI Support:**
 - Create GitHub issue
 - Email: support@gymmbuddy.app
 

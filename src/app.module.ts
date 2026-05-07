@@ -15,7 +15,7 @@ import { UserModule } from './modules/user/user.module';
     }),
     TypeOrmModule.forRoot({
       type: 'sqlite',
-      database: 'gym-buddy.db',
+      database: 'fitai.db',
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: true,
     }),

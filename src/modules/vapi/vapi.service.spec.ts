@@ -44,7 +44,7 @@ describe('VapiService', () => {
   describe('createAssistant', () => {
     it('should create an assistant for a user', async () => {
       const mockResponse = {
-        data: { id: 'assistant-123', name: 'Gym Buddy for john@example.com' },
+        data: { id: 'assistant-123', name: 'FitAI for john@example.com' },
       };
       mockHttpService.post.mockReturnValueOnce(of(mockResponse));
 
@@ -53,7 +53,7 @@ describe('VapiService', () => {
       expect(mockHttpService.post).toHaveBeenCalledWith(
         'https://api.vapi.ai/assistant',
         expect.objectContaining({
-          name: 'Gym Buddy for john@example.com',
+          name: 'FitAI for john@example.com',
           model: expect.objectContaining({
             provider: 'openai',
             model: 'gpt-4.1',
@@ -148,14 +148,14 @@ describe('VapiService', () => {
 
       const result = await service.sendChatMessage(
         'assistant-123',
-        'Hello Gym Buddy',
+        'Hello FitAI',
       );
 
       expect(mockHttpService.post).toHaveBeenCalledWith(
         'https://api.vapi.ai/chat',
         expect.objectContaining({
           assistantId: 'assistant-123',
-          input: 'Hello Gym Buddy',
+          input: 'Hello FitAI',
         }),
         expect.objectContaining({
           headers: expect.objectContaining({
@@ -228,7 +228,7 @@ describe('VapiService', () => {
 
     it('should include key gym trainer behaviors in prompt', () => {
       const prompt = (service as any).getSystemPrompt();
-      expect(prompt).toContain('Gym Buddy');
+      expect(prompt).toContain('FitAI');
       expect(prompt).toContain('MOTIVATE');
       expect(prompt).toContain('EDUCATE');
       expect(prompt).toContain('GUIDE');

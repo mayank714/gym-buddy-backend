@@ -1,10 +1,10 @@
-# ✅ Gym Buddy Project - Complete Setup Summary
+# ✅ FitAI Project - Complete Setup Summary
 
 ## 📊 Project Overview
 
-**Gym Buddy** is a production-ready NestJS application for an AI-powered gym training assistant using VAPI voice and chat integration.
+**FitAI** is a production-ready NestJS application for an AI-powered gym training assistant using VAPI voice and chat integration.
 
-**Location:** `/Users/mayankverma/gym-buddy`
+**Location:** `/Users/mayankverma/Documents/codeHub/fitai`
 
 ---
 
@@ -169,7 +169,7 @@
 
 ```bash
 # Navigate to project
-cd /Users/mayankverma/gym-buddy
+cd /Users/mayankverma/Documents/codeHub/fitai
 
 # Install dependencies
 npm install
@@ -398,11 +398,11 @@ The architecture is ready for:
 
 ## 🎉 You're Ready to Go!
 
-The Gym Buddy project is now **100% ready** to run!
+The FitAI project is now **100% ready** to run!
 
 ### Start Now:
 ```bash
-cd /Users/mayankverma/gym-buddy
+cd /Users/mayankverma/Documents/codeHub/fitai
 npm install
 cp .env.example .env
 # Add VAPI_API_KEY to .env
@@ -427,4 +427,4 @@ MIT License - Free to use and modify
 
 ---
 
-**Happy Coding! 💪 Let's Build an Amazing Gym Buddy! 🏋️**
+**Happy Coding! 💪 Let's Build an Amazing FitAI! 🏋️**

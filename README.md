@@ -1,4 +1,4 @@
-# 🏋️ Gym Buddy - AI-Powered Gym Trainer & Motivator
+# 🏋️ FitAI - AI-Powered Gym Trainer & Motivator
 
 Your personal AI gym buddy powered by VAPI voice and chat integration. Get personalized workout recommendations, real-time coaching, emotional support, and motivation—anytime, anywhere.
 
@@ -32,7 +32,7 @@ Your personal AI gym buddy powered by VAPI voice and chat integration. Get perso
 
 ```bash
 # Clone the repository
-cd gym-buddy
+cd fitai
 
 # Install dependencies
 npm install
@@ -106,7 +106,7 @@ curl http://localhost:3000/chat/history/{userId}
 ## 🏗 Project Structure
 
 ```
-gym-buddy/
+fitai/
 ├── src/
 │   ├── main.ts                 # Application entry point
 │   ├── app.module.ts           # Root module
@@ -165,7 +165,7 @@ gym-buddy/
 
 ## 🔌 VAPI Integration
 
-Gym Buddy uses VAPI to provide:
+FitAI uses VAPI to provide:
 - **Voice Calls**: Direct phone conversations with your AI trainer
 - **Chat Messages**: Text-based conversations
 - **Natural Language Processing**: Understands fitness-related queries
@@ -221,12 +221,12 @@ Full docs: [API_DOCUMENTATION.md](./API_DOCUMENTATION.md)
 
 ```bash
 # Build image
-docker build -t gym-buddy .
+docker build -t fitai .
 
 # Run container
 docker run -p 3000:3000 \
   -e VAPI_API_KEY=your_key \
-  gym-buddy
+  fitai
 ```
 
 ### Environment Variables
@@ -236,7 +236,7 @@ NODE_ENV=production
 PORT=3000
 VAPI_API_KEY=your_key_here
 WEBHOOK_URL=https://yourdomain.com/vapi/webhook
-DATABASE_NAME=gym-buddy.db
+DATABASE_NAME=fitai.db
 ```
 
 ---
@@ -245,21 +245,21 @@ DATABASE_NAME=gym-buddy.db
 
 ### 1. **Quick Workout Session**
 ```
-User calls → Gym Buddy answers → Provides workout based on user's preference
+User calls → FitAI answers → Provides workout based on user's preference
 → Guides through exercises → Saves transcript & recommendations
 ```
 
 ### 2. **Motivation & Support**
 ```
 User: "I'm feeling tired"
-Gym Buddy: "That's normal! Let me give you a light workout to keep momentum"
+FitAI: "That's normal! Let me give you a light workout to keep momentum"
 → Provides easier exercises with motivation
 ```
 
 ### 3. **Form Feedback**
 ```
 User: "I'm doing bench press"
-Gym Buddy: "Great! Lower your chest 2 inches, keep elbows at 45 degrees..."
+FitAI: "Great! Lower your chest 2 inches, keep elbows at 45 degrees..."
 → Real-time coaching
 ```
 
@@ -272,7 +272,7 @@ User checks app → Views past workouts → Sees improvement over time
 
 ## 🧠 AI Capabilities
 
-Gym Buddy can:
+FitAI can:
 - ✅ Suggest personalized workout routines
 - ✅ Provide form correction and tips
 - ✅ Motivate and encourage users
@@ -357,14 +357,14 @@ This project is licensed under the MIT License - see [LICENSE](./LICENSE) file f
 ## 📞 Contact
 
 - **Email**: support@gymmbuddy.app
-- **Twitter**: [@GymBuddyAI](https://twitter.com/gymbbuddy)
-- **Discord**: [Join our community](https://discord.gg/gymbbuddy)
+- **Twitter**: [@FitAI](https://twitter.com/fitai)
+- **Discord**: [Join our community](https://discord.gg/fitai)
 
 ---
 
 ## 🎯 Let's Get Fit Together! 💪
 
-Start your fitness journey with Gym Buddy today!
+Start your fitness journey with FitAI today!
 
 ```bash
 npm install

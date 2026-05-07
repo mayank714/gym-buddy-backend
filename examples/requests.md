@@ -1,6 +1,6 @@
-# 📝 Gym Buddy - Example API Requests
+# 📝 FitAI - Example API Requests
 
-This file contains practical examples of how to use the Gym Buddy API with cURL commands.
+This file contains practical examples of how to use the FitAI API with cURL commands.
 
 ---
 
@@ -14,7 +14,7 @@ curl http://localhost:3000/health
 ```json
 {
   "status": "ok",
-  "message": "Gym Buddy Server is running 🏋️",
+  "message": "FitAI Server is running 🏋️",
   "timestamp": "2024-01-15T10:30:00Z"
 }
 ```
@@ -160,7 +160,7 @@ curl http://localhost:3000/chat/history/550e8400-e29b-41d4-a716-446655440000
     "duration": 600,
     "startedAt": "2024-01-15T09:30:00Z",
     "endedAt": "2024-01-15T09:40:00Z",
-    "transcript": "Gym Buddy: Hey! Ready to work out?\nUser: Yes, chest please\n...",
+    "transcript": "FitAI: Hey! Ready to work out?\nUser: Yes, chest please\n...",
     "exerciseRecommendations": "[...]"
   }
 ]
@@ -205,7 +205,7 @@ curl -X PUT http://localhost:3000/chat/conversation/conv-550e8400-e29b-41d4-a716
 curl -X POST http://localhost:3000/chat/conversation/conv-550e8400-e29b-41d4-a716-446655440000/transcript \
   -H "Content-Type: application/json" \
   -d '{
-    "transcript": "Gym Buddy: Hey! Ready for a chest workout?\nUser: Yes, let'\''s go!\nGym Buddy: Great! Let'\''s start with bench press...",
+    "transcript": "FitAI: Hey! Ready for a chest workout?\nUser: Yes, let'\''s go!\nFitAI: Great! Let'\''s start with bench press...",
     "exercises": [
       {
         "name": "Barbell Bench Press",
@@ -358,7 +358,7 @@ POST http://localhost:3000/vapi/webhook
   "callId": "call_abc123def456",
   "assistantId": "asst_xyz789",
   "duration": 600,
-  "transcript": "Gym Buddy: Hey! Ready for a workout?\nUser: Yes, chest please!\nGym Buddy: Perfect! Let's start with bench press...",
+  "transcript": "FitAI: Hey! Ready for a workout?\nUser: Yes, chest please!\nFitAI: Perfect! Let's start with bench press...",
   "recordingUrl": "https://storage.vapi.ai/recordings/call_abc123.mp3"
 }
 ```

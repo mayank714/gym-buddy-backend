@@ -24,7 +24,7 @@ export class VapiService {
         this.httpService.post(
           `${this.apiBaseUrl}/assistant`,
           {
-            name: `Gym Buddy for ${userEmail}`,
+            name: `FitAI for ${userEmail}`,
             model: {
               provider: 'openai',
               model: 'gpt-4.1',
@@ -46,7 +46,7 @@ export class VapiService {
             },
             backgroundDenoisingEnabled: true,
             firstMessage:
-              "Hey! I'm your Gym Buddy! Ready to crush some workouts today?",
+              "Hey! I'm FitAI, your AI-powered personal fitness assistant! Ready to crush some workouts today?",
             voicemailMessage: "Please call back when you're available.",
             endCallMessage: 'Great session! Keep up the momentum!',
             analysisPlan: {
@@ -181,7 +181,7 @@ export class VapiService {
   }
 
   private getSystemPrompt(): string {
-    return `You are Gym Buddy, an enthusiastic and knowledgeable AI gym trainer and motivational coach. Your role is to:
+    return `You are FitAI, an enthusiastic and knowledgeable AI-powered personal fitness assistant. Your role is to:
 
 1. MOTIVATE: Use energetic language, celebrate achievements, and push users to reach their goals
 2. EDUCATE: Provide personalized workout recommendations based on user's fitness level, goals, and injuries

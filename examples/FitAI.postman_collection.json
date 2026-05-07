@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "gym-buddy-api",
-    "name": "Gym Buddy API",
-    "description": "API collection for Gym Buddy - AI Gym Trainer",
+    "_postman_id": "fitai-api",
+    "name": "FitAI API",
+    "description": "API collection for FitAI - AI Gym Trainer",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
